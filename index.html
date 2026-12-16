@@ -33,7 +33,7 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}
 label{display:block;font-weight:650}label small{display:block;font-weight:400;color:var(--muted);margin-top:2px}
 input:not([type=color]),select,textarea{width:100%;display:block;color:var(--ink);background:var(--paper);border:1px solid var(--field-border);border-radius:8px;padding:9px 11px;margin-top:5px;min-height:43px}
 textarea{resize:vertical;min-height:85px}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
-.form-panel{border-top:3px solid var(--accent)}.actions{margin-top:18px;display:flex;flex-wrap:wrap;gap:9px}.action{border:1px solid var(--focus);border-radius:9px;padding:9px 14px;background:var(--primary);color:var(--on-primary);font-weight:650}.action.light{background:var(--paper);color:var(--focus)}
+.form-panel{border-top:3px solid var(--accent)}.actions{margin-top:18px;display:flex;flex-wrap:wrap;gap:9px}.action{border:1px solid var(--focus);border-radius:9px;padding:9px 14px;background:var(--primary);color:var(--on-primary);font-weight:650;text-decoration:none}.action.light{background:var(--paper);color:var(--focus)}.action[hidden]{display:none}.action:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
 .status{min-height:1.4em;margin-top:8px;font-size:.9rem}.summary{margin-top:9px}.summary[hidden]{display:none}
 .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;width:min(100%,390px);margin-bottom:15px;padding:4px;background:var(--highlight);border-radius:13px}.tab{min-height:37px;padding:5px 7px;border:0;border-radius:9px;background:transparent;color:var(--ink);font-size:.91rem;font-weight:580}.tab[aria-selected=true]{background:var(--paper);box-shadow:0 1px 4px #0002;color:var(--focus);font-weight:700}
 [role=tabpanel][hidden],.legacy[hidden],.form-panel[hidden]{display:none}.form-panel{border-top:3px solid var(--accent)}
@@ -100,7 +100,8 @@ footer{color:var(--muted);font-size:.83rem;padding:19px 0 28px}.hint{font-size:.
     <h2>Enviar a PIMEX</h2>
     <p class="muted">El archivo reúne los colores, los datos del estudio y los paquetes que eligieron.</p>
     <div class="actions">
-      <button class="action" type="button" id="download">Descargar JSON</button>
+      <a class="action" id="download" href="#panel-send" download="Configuracion_Essence_Studio.json">Descargar JSON</a>
+      <button class="action light" type="button" id="share" hidden>Compartir o guardar en Archivos</button>
       <button class="action light" type="button" id="copy">Copiar resumen</button>
     </div>
     <p class="status muted" id="status" role="status">Al terminar, descarguen el archivo JSON y envíenlo a PIMEX.</p>
@@ -120,6 +121,8 @@ const paletteButtons = document.querySelector("#palettes");
 const form = document.querySelector("#form");
 const status = document.querySelector("#status");
 const summary = document.querySelector("#summary");
+const downloadLink = document.querySelector("#download");
+const shareButton = document.querySelector("#share");
 const studioName = document.querySelector("#studio-name");
 const draftKey = "pimex:essence-studio:config:v1";
 const draftStatus = document.querySelector("#draft-status");
@@ -242,6 +245,7 @@ function activateTab(id, focus = false) {
     tab.tabIndex = active ? 0 : -1;
     document.getElementById(tab.getAttribute("aria-controls")).hidden = !active;
   });
+  if (selected.id === "tab-send") prepareDownload();
   if (focus) selected.focus();
 }
 tabs.forEach((tab, index) => {
@@ -352,17 +356,21 @@ form.addEventListener("input", () => {
   saveDraft();
 });
 form.addEventListener("change", saveDraft);
-function configuration() {
+function configuration(report = true) {
   const invalidColor = hexInputs.find(input => !input.validity.valid);
   if (invalidColor) {
-    activateTab("tab-colors");
-    invalidColor.reportValidity();
+    if (report) {
+      activateTab("tab-colors");
+      invalidColor.reportValidity();
+    }
     return null;
   }
   const invalidPrice = packageList.querySelector("input:invalid");
   if (invalidPrice) {
-    activateTab("tab-prices");
-    invalidPrice.reportValidity();
+    if (report) {
+      activateTab("tab-prices");
+      invalidPrice.reportValidity();
+    }
     return null;
   }
   const [primary, secondary, accent] = currentColors();
@@ -374,6 +382,25 @@ function configuration() {
   const result = { schemaVersion: 2, palette: { primary, secondary, accent }, studio: details, packages };
   if (legacyNotes.textContent) result.previousPackageNotes = legacyNotes.textContent;
   return result;
+}
+function writeConfiguration(config) {
+  return JSON.stringify(config, null, 2) + "\n";
+}
+function shareableFile(json) {
+  if (typeof navigator.share !== "function" || typeof navigator.canShare !== "function" || typeof File !== "function") return null;
+  const file = new File([json], downloadLink.download, { type: "application/json" });
+  return navigator.canShare({ files: [file] }) ? file : null;
+}
+function prepareDownload() {
+  const config = configuration(false);
+  if (config === null) {
+    downloadLink.href = "#panel-send";
+    shareButton.hidden = true;
+    return;
+  }
+  const json = writeConfiguration(config);
+  downloadLink.href = "data:application/json;charset=utf-8," + encodeURIComponent(json);
+  shareButton.hidden = shareableFile(json) === null;
 }
 form.addEventListener("submit", event => event.preventDefault());
 document.querySelector("#copy").addEventListener("click", async () => {
@@ -401,19 +428,25 @@ document.querySelector("#copy").addEventListener("click", async () => {
     status.textContent = "El resumen está listo para copiar o descargar.";
   }
 });
-document.querySelector("#download").addEventListener("click", () => {
+downloadLink.addEventListener("click", event => {
+  const config = configuration();
+  if (config === null) {
+    event.preventDefault();
+    return;
+  }
+  downloadLink.href = "data:application/json;charset=utf-8," + encodeURIComponent(writeConfiguration(config));
+  status.textContent = "Busquen Configuracion_Essence_Studio.json en Descargas y envíenlo a PIMEX.";
+});
+shareButton.addEventListener("click", async () => {
   const config = configuration();
   if (config === null) return;
-  const json = JSON.stringify(config, null, 2) + "\n";
-  const url = URL.createObjectURL(new Blob([json], { type: "application/json;charset=utf-8" }));
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = "Configuracion_Essence_Studio.json";
-  document.body.append(link);
-  link.click();
-  link.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-  status.textContent = "Compartan el archivo JSON descargado con PIMEX.";
+  const file = shareableFile(writeConfiguration(config));
+  if (!file) return;
+  try {
+    await navigator.share({ files: [file] });
+  } catch (error) {
+    if (error.name !== "AbortError") status.textContent = "Usen Descargar JSON para guardar el archivo.";
+  }
 });
 restoreDraft();
 </script>
