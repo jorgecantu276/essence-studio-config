@@ -35,16 +35,17 @@ input:not([type=color]),select,textarea{width:100%;display:block;color:var(--ink
 textarea{resize:vertical;min-height:85px}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
 .form-panel{border-top:3px solid var(--accent)}.actions{margin-top:18px;display:flex;flex-wrap:wrap;gap:9px}.action{border:1px solid var(--focus);border-radius:9px;padding:9px 14px;background:var(--primary);color:var(--on-primary);font-weight:650;text-decoration:none}.action.light{background:var(--paper);color:var(--focus)}.action[hidden]{display:none}.action:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
 .status{min-height:1.4em;margin-top:8px;font-size:.9rem}.summary{margin-top:9px}.summary[hidden]{display:none}
-.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;width:min(100%,390px);margin-bottom:15px;padding:4px;background:var(--highlight);border-radius:13px}.tab{min-height:37px;padding:5px 7px;border:0;border-radius:9px;background:transparent;color:var(--ink);font-size:.91rem;font-weight:580}.tab[aria-selected=true]{background:var(--paper);box-shadow:0 1px 4px #0002;color:var(--focus);font-weight:700}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;width:min(100%,465px);margin-bottom:15px;padding:4px;background:var(--highlight);border-radius:13px}.tab{min-height:37px;padding:5px 7px;border:0;border-radius:9px;background:transparent;color:var(--ink);font-size:.91rem;font-weight:580}.tab[aria-selected=true]{background:var(--paper);box-shadow:0 1px 4px #0002;color:var(--focus);font-weight:700}
 [role=tabpanel][hidden],.legacy[hidden],.form-panel[hidden]{display:none}.form-panel{border-top:3px solid var(--accent)}
 .package-card{border:1px solid var(--line);border-radius:16px;padding:14px;margin:14px 0 0;min-inline-size:0}.package-card legend{font-weight:630;padding:0 6px}.package-fields{display:grid;grid-template-columns:minmax(0,1.45fr) repeat(3,minmax(0,1fr));gap:9px}.package-fields label{min-width:0}.package-card .remove{display:block;margin:6px -4px 0 auto;border:0;background:none;color:var(--focus);font-size:.81rem;font-weight:560;padding:5px;min-height:36px}.package-add{margin-top:13px}.legacy{margin-top:13px}.legacy p{white-space:pre-wrap;overflow-wrap:anywhere}
 input:not([type=color]),select,textarea{background:var(--field);border:1px solid transparent;border-radius:11px;padding:10px 12px;margin-top:5px;min-height:44px;font-size:16px}
 input::placeholder,textarea::placeholder{color:var(--muted);opacity:.78}input:not([type=color]):focus,select:focus,textarea:focus{border-color:var(--focus);outline:1px solid var(--focus);outline-offset:0}
 .fields{gap:15px 18px}.fields label,.package-fields label{font-size:.83rem;font-weight:650}.fields label small{font-size:.78rem;line-height:1.35}.package-fields input[type=number]{appearance:textfield}.package-fields input::-webkit-inner-spin-button,.package-fields input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.color-row input[type=text]{font-size:.84rem}.color-row input[type=color]{border:0;border-radius:50%;padding:0;background:transparent}.color-row input[type=color]::-webkit-color-swatch-wrapper{padding:7px}.color-row input[type=color]::-webkit-color-swatch{border:1px solid var(--line);border-radius:50%}.color-row input[type=color]::-moz-color-swatch{border:1px solid var(--line);border-radius:50%}.action.light{background:var(--field);border-color:transparent}
+.weekday-group{border:0;padding:0;margin:12px 0 0;min-inline-size:0}.weekday-group legend{font-size:.83rem;font-weight:650;padding:0;margin-bottom:5px}.weekdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;max-width:430px}.weekday{position:relative}.weekday input[type=checkbox]{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;cursor:pointer}.weekday span{display:grid;place-items:center;min-height:44px;border-radius:9px;background:var(--field);color:var(--ink);font-size:.79rem}.weekday input:checked+span{background:var(--primary);color:var(--on-primary)}.weekday input:focus-visible+span{outline:2px solid var(--focus);outline-offset:2px}
 footer{color:var(--muted);font-size:.83rem;padding:19px 0 28px}.hint{font-size:.83rem}
 @media(max-width:740px){.layout{grid-template-columns:1fr}.intro{padding-top:26px}}
 @media(max-width:485px){header,main,footer{width:calc(100% - 26px)}.fields{grid-template-columns:1fr}.panel{padding:16px}.palettes{gap:6px}.palette{font-size:.75rem}.studio{font-size:.7rem}.color-row{grid-template-columns:minmax(0,1fr) 44px 84px}}
-@media(max-width:600px){.package-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.tab{padding-inline:5px}.package-card{min-inline-size:0}}
+@media(max-width:600px){.package-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.tab{padding-inline:3px;font-size:.83rem}.package-card{min-inline-size:0}}
 </style>
 </head>
 <body>
@@ -55,6 +56,7 @@ footer{color:var(--muted);font-size:.83rem;padding:19px 0 28px}.hint{font-size:.
   <button class="tab" type="button" role="tab" id="tab-colors" aria-controls="panel-colors" aria-selected="true">Colores</button>
   <button class="tab" type="button" role="tab" id="tab-details" aria-controls="panel-details" aria-selected="false" tabindex="-1">Datos</button>
   <button class="tab" type="button" role="tab" id="tab-prices" aria-controls="panel-prices" aria-selected="false" tabindex="-1">Precios</button>
+  <button class="tab" type="button" role="tab" id="tab-classes" aria-controls="panel-classes" aria-selected="false" tabindex="-1">Clases</button>
   <button class="tab" type="button" role="tab" id="tab-send" aria-controls="panel-send" aria-selected="false" tabindex="-1">Enviar</button>
 </nav>
 <div class="layout" id="panel-colors" role="tabpanel" aria-labelledby="tab-colors">
@@ -85,7 +87,6 @@ footer{color:var(--muted);font-size:.83rem;padding:19px 0 28px}.hint{font-size:.
     <label>Enlace al logotipo o carpeta de marca <small>Opcional. También pueden enviar el archivo aparte.</small><input name="logo" inputmode="url" placeholder="Enlace de Drive u otro servicio" maxlength="300"></label>
     <label>Contacto público del estudio<input name="contact" placeholder="WhatsApp o correo que verán los socios" maxlength="150"></label>
     <label>Cuenta de Stripe<select name="stripe"><option value="">Seleccionar</option><option>Ya está activa</option><option>Está en trámite</option><option>Está pendiente de abrir</option></select></label>
-    <label>Clases y horarios <small>Clase, días, hora, cupo y créditos por reserva.</small><textarea name="schedule" placeholder="Ej. Barre · lunes y miércoles · 9:00 a. m. · 10 lugares · 1 crédito" maxlength="1200"></textarea></label>
     <label class="wide">Cambios y cancelaciones <small>Si ya tienen una regla, anoten con cuánta anticipación pueden cancelar y cuándo se devuelve el crédito.</small><textarea name="cancellations" maxlength="700"></textarea></label>
   </div>
   </section>
@@ -96,9 +97,16 @@ footer{color:var(--muted);font-size:.83rem;padding:19px 0 28px}.hint{font-size:.
     <button class="action light package-add" type="button" id="add-package">Agregar paquete</button>
     <details id="legacy-packages" class="legacy" hidden><summary>Ver datos de paquetes guardados antes de esta actualización</summary><p id="legacy-notes"></p></details>
   </section>
+  <section class="form-section" id="panel-classes" role="tabpanel" aria-labelledby="tab-classes" hidden>
+    <h2>Clases y horarios</h2>
+    <p class="muted">Usen una ficha por horario. Pueden marcar varios días si la clase empieza a la misma hora.</p>
+    <div id="class-list"></div>
+    <button class="action light package-add" type="button" id="add-class">Agregar clase</button>
+    <details id="legacy-schedule" class="legacy" hidden><summary>Ver horarios del borrador anterior</summary><p id="legacy-schedule-notes"></p></details>
+  </section>
   <section class="form-section" id="panel-send" role="tabpanel" aria-labelledby="tab-send" hidden>
     <h2>Enviar a PIMEX</h2>
-    <p class="muted">El archivo reúne los colores, los datos del estudio y los paquetes que eligieron.</p>
+    <p class="muted">El archivo reúne los colores, los datos del estudio, los paquetes y los horarios de clases.</p>
     <div class="actions">
       <a class="action" id="download" href="#panel-send" download="Configuracion_Essence_Studio.json">Descargar JSON</a>
       <button class="action light" type="button" id="share" hidden>Compartir o guardar en Archivos</button>
@@ -128,18 +136,33 @@ const draftKey = "pimex:essence-studio:config:v1";
 const draftStatus = document.querySelector("#draft-status");
 const tabs = [...document.querySelectorAll(".tab")];
 const packageList = document.querySelector("#package-list");
+const classList = document.querySelector("#class-list");
+const addPackageButton = document.querySelector("#add-package");
+const addClassButton = document.querySelector("#add-class");
 const legacyPackages = document.querySelector("#legacy-packages");
 const legacyNotes = document.querySelector("#legacy-notes");
+const legacySchedule = document.querySelector("#legacy-schedule");
+const legacyScheduleNotes = document.querySelector("#legacy-schedule-notes");
 const packageFields = [
   ["name", "Nombre del paquete", "text", "Ej. 5 clases", "", ""],
   ["priceMXN", "Precio (MXN)", "number", "Ej. 600", "0", "0.01"],
   ["credits", "Créditos", "number", "Ej. 5", "1", "1"],
   ["validityDays", "Vigencia (días)", "number", "Ej. 30", "1", "1"],
 ];
+const classFields = [
+  ["name", "Nombre de la clase", "text", "Ej. Barre"],
+  ["startTime", "Hora de inicio", "time", ""],
+  ["capacity", "Cupo", "number", "Ej. 10", "1", "1"],
+  ["credits", "Créditos por reserva", "number", "Ej. 1", "0", "1"],
+];
+const weekdays = [
+  ["mon", "Lun", "Lunes"], ["tue", "Mar", "Martes"], ["wed", "Mié", "Miércoles"],
+  ["thu", "Jue", "Jueves"], ["fri", "Vie", "Viernes"], ["sat", "Sáb", "Sábado"], ["sun", "Dom", "Domingo"],
+];
 const fields = [
   ["Nombre en la app", "studioName"], ["Dominio", "domain"], ["Situación del dominio", "domainStatus"],
   ["Logotipo", "logo"], ["Contacto público", "contact"], ["Stripe", "stripe"],
-  ["Clases y horarios", "schedule"], ["Cambios y cancelaciones", "cancellations"],
+  ["Cambios y cancelaciones", "cancellations"],
 ];
 const colorInputs = roles.map(role => document.getElementById(role));
 const hexInputs = roles.map(role => document.getElementById(role + "-hex"));
@@ -257,62 +280,102 @@ tabs.forEach((tab, index) => {
     activateTab(tabs[next].id, true);
   });
 });
-function labelPackages() {
-  [...packageList.children].forEach((card, index) => {
-    const name = "Paquete " + (index + 1);
+function labelCards(list, title) {
+  [...list.children].forEach((card, index) => {
+    const name = title + " " + (index + 1);
     card.querySelector("legend").textContent = name;
     card.querySelector("button").setAttribute("aria-label", "Quitar " + name.toLowerCase());
   });
 }
-function addPackage(values = {}, focus = false) {
+function addCard(list, addButton, title, descriptors, values, focus, extra) {
   const card = document.createElement("fieldset");
   card.className = "package-card";
   const legend = document.createElement("legend");
   const grid = document.createElement("div");
   grid.className = "package-fields";
-  packageFields.forEach(([key, title, type, placeholder, min, step]) => {
+  descriptors.forEach(([key, labelText, type, placeholder, min, step]) => {
     const label = document.createElement("label");
     const input = document.createElement("input");
     input.type = type;
-    input.dataset.packageField = key;
+    input.dataset.field = key;
     input.placeholder = placeholder;
     if (type === "number") {
       input.min = min;
       input.step = step;
       input.inputMode = step === "1" ? "numeric" : "decimal";
-    } else {
+    } else if (type === "text") {
       input.maxLength = 80;
     }
     input.value = values[key] ?? "";
-    label.append(title, input);
+    label.append(labelText, input);
     grid.append(label);
   });
   const remove = document.createElement("button");
   remove.type = "button";
   remove.className = "remove";
-  remove.textContent = "Quitar paquete";
+  remove.textContent = "Quitar " + title.toLowerCase();
   remove.addEventListener("click", () => {
     card.remove();
-    labelPackages();
-    document.querySelector("#add-package").focus();
+    labelCards(list, title);
+    addButton.focus();
     saveDraft();
   });
-  card.append(legend, grid, remove);
-  packageList.append(card);
-  labelPackages();
+  card.append(legend, grid);
+  if (extra) card.append(extra);
+  card.append(remove);
+  list.append(card);
+  labelCards(list, title);
   if (focus) grid.querySelector("input").focus();
 }
-function readPackages() {
-  return Array.from(packageList.children, card =>
-    Object.fromEntries(Array.from(card.querySelectorAll("input"), input => [input.dataset.packageField, input.value.trim()])));
+function addPackage(values = {}, focus = false) {
+  addCard(packageList, addPackageButton, "Paquete", packageFields, values, focus);
 }
-document.querySelector("#add-package").addEventListener("click", () => {
+function addClass(values = {}, focus = false) {
+  const group = document.createElement("fieldset");
+  group.className = "weekday-group";
+  const legend = document.createElement("legend");
+  legend.textContent = "Días de la semana";
+  const grid = document.createElement("div");
+  grid.className = "weekdays";
+  weekdays.forEach(([value, abbreviation, name]) => {
+    const label = document.createElement("label");
+    label.className = "weekday";
+    const input = document.createElement("input");
+    input.type = "checkbox";
+    input.dataset.weekday = value;
+    input.setAttribute("aria-label", name);
+    input.checked = Array.isArray(values.days) && values.days.includes(value);
+    const caption = document.createElement("span");
+    caption.textContent = abbreviation;
+    label.append(input, caption);
+    grid.append(label);
+  });
+  group.append(legend, grid);
+  addCard(classList, addClassButton, "Clase", classFields, values, focus, group);
+}
+function readCards(list) {
+  return Array.from(list.children, card => {
+    const inputs = Array.from(card.querySelectorAll("input"));
+    const values = Object.fromEntries(inputs.filter(input => input.dataset.field)
+      .map(input => [input.dataset.field, input.value.trim()]));
+    if (list === classList) {
+      values.days = inputs.filter(input => input.dataset.weekday && input.checked).map(input => input.dataset.weekday);
+    }
+    return values;
+  });
+}
+addPackageButton.addEventListener("click", () => {
   addPackage({}, true);
+  saveDraft();
+});
+addClassButton.addEventListener("click", () => {
+  addClass({}, true);
   saveDraft();
 });
 function saveDraft() {
   const draft = { colors: currentColors(), details: Object.fromEntries(new FormData(form)),
-    packages: readPackages(), previousPackageNotes: legacyNotes.textContent };
+    packages: readCards(packageList), previousPackageNotes: legacyNotes.textContent,
+    classSchedules: readCards(classList), previousScheduleNotes: legacyScheduleNotes.textContent };
   try {
     localStorage.setItem(draftKey, JSON.stringify(draft));
     draftStatus.textContent = "Avance guardado en este navegador. No ingresen contraseñas ni datos bancarios.";
@@ -323,10 +386,12 @@ function saveDraft() {
 function restoreDraft() {
   applyPalette(palettes[0].colors);
   let savedPackages;
+  let savedClasses;
   try {
     const draft = JSON.parse(localStorage.getItem(draftKey));
     if (!draft) {
       addPackage();
+      addClass();
       return;
     }
     if (Array.isArray(draft.colors) && draft.colors.length === roles.length &&
@@ -338,10 +403,16 @@ function restoreDraft() {
       if (typeof value === "string") form.elements.namedItem(key).value = value;
     });
     savedPackages = draft.packages;
+    savedClasses = draft.classSchedules;
     const notes = draft.previousPackageNotes || draft.details?.packages;
     if (typeof notes === "string" && notes.trim()) {
       legacyNotes.textContent = notes;
       legacyPackages.hidden = false;
+    }
+    const schedule = draft.previousScheduleNotes || draft.details?.schedule;
+    if (typeof schedule === "string" && schedule.trim()) {
+      legacyScheduleNotes.textContent = schedule;
+      legacySchedule.hidden = false;
     }
     updateStudioName();
     draftStatus.textContent = "Recuperamos el avance guardado en este navegador. No ingresen contraseñas ni datos bancarios.";
@@ -350,6 +421,8 @@ function restoreDraft() {
   }
   if (Array.isArray(savedPackages)) savedPackages.forEach(values => addPackage(values));
   else addPackage();
+  if (Array.isArray(savedClasses)) savedClasses.forEach(values => addClass(values));
+  else addClass();
 }
 form.addEventListener("input", () => {
   updateStudioName();
@@ -373,14 +446,29 @@ function configuration(report = true) {
     }
     return null;
   }
+  const invalidClass = classList.querySelector("input:invalid");
+  if (invalidClass) {
+    if (report) {
+      activateTab("tab-classes");
+      invalidClass.reportValidity();
+    }
+    return null;
+  }
   const [primary, secondary, accent] = currentColors();
   const details = Object.fromEntries([...new FormData(form)].map(([key, value]) => [key, value.trim()]));
   const number = value => value === "" ? null : Number(value);
-  const packages = readPackages().filter(pack => Object.values(pack).some(Boolean)).map(pack => ({
+  const packages = readCards(packageList).filter(pack => Object.values(pack).some(Boolean)).map(pack => ({
     name: pack.name, priceMXN: number(pack.priceMXN), credits: number(pack.credits), validityDays: number(pack.validityDays),
   }));
-  const result = { schemaVersion: 2, palette: { primary, secondary, accent }, studio: details, packages };
+  const classSchedules = readCards(classList)
+    .filter(({ name, startTime, capacity, credits, days }) => name || startTime || capacity || credits || days.length)
+    .map(entry => ({
+      name: entry.name, days: entry.days, startTime: entry.startTime || null,
+      capacity: number(entry.capacity), credits: number(entry.credits),
+    }));
+  const result = { schemaVersion: 3, palette: { primary, secondary, accent }, studio: details, packages, classSchedules };
   if (legacyNotes.textContent) result.previousPackageNotes = legacyNotes.textContent;
+  if (legacyScheduleNotes.textContent) result.previousScheduleNotes = legacyScheduleNotes.textContent;
   return result;
 }
 function writeConfiguration(config) {
@@ -413,9 +501,17 @@ document.querySelector("#copy").addEventListener("click", async () => {
       pack.credits === null ? "créditos pendientes" : pack.credits + " créditos",
       pack.validityDays === null ? "vigencia pendiente" : pack.validityDays + " días"].join(" · "));
   if (config.previousPackageNotes) packageLines.push("Datos anteriores: " + config.previousPackageNotes);
+  const classLines = config.classSchedules.map((entry, index) => {
+    const days = weekdays.filter(([value]) => entry.days.includes(value)).map(([, , name]) => name).join(", ");
+    return [entry.name || "Clase " + (index + 1), days || "días pendientes", entry.startTime || "hora pendiente",
+      entry.capacity === null ? "cupo pendiente" : entry.capacity + " lugares",
+      entry.credits === null ? "créditos pendientes" : entry.credits + " créditos por reserva"].join(" · ");
+  });
+  if (config.previousScheduleNotes) classLines.push("Horarios anteriores: " + config.previousScheduleNotes);
   const result = ["Configuración inicial para PIMEX Consulting", "", "Primario: " + primary,
     "Secundario: " + secondary, "Acento: " + accent, "", ...items, "", "Paquetes de créditos:",
-    ...(packageLines.length ? packageLines : ["Pendiente"])].join("\n");
+    ...(packageLines.length ? packageLines : ["Pendiente"]), "", "Clases y horarios:",
+    ...(classLines.length ? classLines : ["Pendiente"])].join("\n");
   try {
     await navigator.clipboard.writeText(result);
     summary.hidden = true;
