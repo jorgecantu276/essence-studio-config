@@ -36,7 +36,7 @@ textarea{resize:vertical;min-height:85px}button:focus-visible,input:focus-visibl
 .form-panel{border-top:3px solid var(--accent)}.actions{margin-top:18px;display:flex;flex-wrap:wrap;gap:9px}.action{border:1px solid var(--focus);border-radius:9px;padding:9px 14px;background:var(--primary);color:var(--on-primary);font-weight:650}.action.light{background:var(--paper);color:var(--focus)}
 .status{min-height:1.4em;margin-top:8px;font-size:.9rem}.summary{margin-top:9px}.summary[hidden]{display:none}
 .tabs{display:flex;gap:8px;margin-bottom:14px}.tab{min-height:44px;padding:8px 15px;border-radius:9px;border:1px solid var(--field-border);background:var(--paper);color:var(--focus);font-weight:700}.tab[aria-selected=true]{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
-[role=tabpanel][hidden],.legacy[hidden]{display:none}.form-panel:has(.form-section:not([hidden])){border-top:3px solid var(--accent)}.form-panel{border-top:1px solid var(--line)}.form-panel:has(.form-section[hidden]):not(:has(.form-section:not([hidden]))){padding-top:12px}
+[role=tabpanel][hidden],.legacy[hidden],.form-panel[hidden]{display:none}.form-panel{border-top:3px solid var(--accent)}
 .package-card{border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:13px}.package-card legend{font-weight:680;padding:0 5px}.package-fields{display:grid;grid-template-columns:minmax(0,1.45fr) repeat(3,minmax(0,1fr));gap:11px}.package-fields label{min-width:0;font-size:.92rem}.package-fields input{font-size:16px}.package-card .remove{display:block;margin:9px 0 0 auto;border:0;background:none;color:var(--focus);text-decoration:underline;font-size:.85rem;padding:5px;min-height:36px}.package-add{margin-top:13px}.legacy{margin-top:13px}.legacy p{white-space:pre-wrap;overflow-wrap:anywhere}.form-section:not([hidden])+.actions{border-top:1px solid var(--line);padding-top:14px}
 footer{color:var(--muted);font-size:.83rem;padding:19px 0 28px}.hint{font-size:.83rem}
 @media(max-width:740px){.layout{grid-template-columns:1fr}.intro{padding-top:26px}}
@@ -70,7 +70,7 @@ footer{color:var(--muted);font-size:.83rem;padding:19px 0 28px}.hint{font-size:.
     </div>
   </aside>
 </div>
-<form class="panel form-panel" id="form">
+<form class="panel form-panel" id="form" hidden>
   <section class="form-section" id="panel-details" role="tabpanel" aria-labelledby="tab-details" hidden>
   <h2>Datos del estudio</h2>
   <p class="muted">Pueden dejar en blanco lo que todavía no tengan decidido.</p>
@@ -91,13 +91,13 @@ footer{color:var(--muted);font-size:.83rem;padding:19px 0 28px}.hint{font-size:.
     <div id="package-list"></div>
     <button class="action light package-add" type="button" id="add-package">Agregar paquete</button>
     <details id="legacy-packages" class="legacy" hidden><summary>Ver datos de paquetes guardados antes de esta actualización</summary><p id="legacy-notes"></p></details>
+    <div class="actions">
+      <button class="action" type="button" id="download">Descargar JSON</button>
+      <button class="action light" type="button" id="copy">Copiar resumen</button>
+    </div>
+    <p class="status muted" id="status" role="status">Al terminar, descarguen el archivo JSON y envíenlo a PIMEX.</p>
+    <textarea class="summary" id="summary" aria-label="Resumen para PIMEX" readonly hidden></textarea>
   </section>
-  <div class="actions">
-    <button class="action" type="button" id="download">Descargar JSON</button>
-    <button class="action light" type="button" id="copy">Copiar resumen</button>
-  </div>
-  <p class="status muted" id="status" role="status">Al terminar, descarguen el archivo JSON y envíenlo a PIMEX.</p>
-  <textarea class="summary" id="summary" aria-label="Resumen para PIMEX" readonly hidden></textarea>
 </form>
 </main>
 <footer id="draft-status">El avance se guarda en este navegador. No ingresen contraseñas ni datos bancarios.</footer>
@@ -226,6 +226,7 @@ function currentColors() {
 }
 function activateTab(id, focus = false) {
   const selected = tabs.find(tab => tab.id === id) || tabs[0];
+  form.hidden = selected.id === "tab-colors";
   tabs.forEach(tab => {
     const active = tab === selected;
     tab.setAttribute("aria-selected", String(active));
